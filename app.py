@@ -90,30 +90,130 @@ if uploaded_file:
                 st.markdown(user_query)
 
             # Execute Search & Generation Chain
-            with st.chat_message("assistant"):
-                with st.spinner("Thinking..."):
-                    # Vector Search
-                    results = st.session_state.vectorstore.similarity_search(user_query, k=5)
-                    context_str = "\n\n".join(doc.page_content for doc in results)
-                    
-                    # Setup LLM Context Strategy - Updated to stable 'gemini-2.5-flash'
-                    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
-                    prompt = ChatPromptTemplate.from_messages([
-                        ("system", """You are a helpful AI assistant.
-                        Answer using ONLY the provided context.
-                        If the answer is not available in the context, say that you do not know.
-                        Do not invent information. Ensure accuracy."""),
-                        ("human", "Context:\n{context}\n\nQuestion:\n{question}\n\nAnswer:")
-                    ])
-                    chain = prompt | llm
-                    
-                    # Generate
-                    response = chain.invoke({"context": context_str, "question": user_query})
-                    answer = response.content
-                    
-                    # Display Response
-                    st.markdown(answer)
-                    st.session_state.messages.append({"role": "assistant", "content": answer})
+            
+# Execute Search & Generation Chain
+
+with st.chat_message("assistant"):
+
+    with st.spinner("Searching document and generating answer..."):
+
+        try:
+
+            # 1. Retrieve relevant document chunks
+            results = st.session_state.vectorstore.similarity_search(
+                user_query,
+                k=5
+            )
+
+            if not results:
+                st.warning("No relevant information found.")
+                st.stop()
+
+            # 2. Prepare context
+            context_str = "\n\n".join(
+                doc.page_content for doc in results
+            )
+
+            # 3. Initialize current Gemini model
+            llm = ChatGoogleGenerativeAI(
+                model="gemini-3.8-flash",
+                api_key=gemini_api_key,
+                temperature=0,
+                max_retries=2
+            )
+
+            # 4. Create prompt
+            prompt = ChatPromptTemplate.from_messages([
+                (
+                    "system",
+                    """You are a helpful AI assistant.
+
+                    Answer using ONLY the provided context.
+
+                    If the answer is not available in the context,
+                    say that the uploaded document does not contain
+                    sufficient information.
+
+                    Do not invent information.
+                    Ensure accuracy and clarity."""
+                ),
+                (
+                    "human",
+                    """Context:
+                    {context}
+
+                    Question:
+                    {question}
+
+                    Answer:"""
+                )
+            ])
+
+            # 5. Create RAG chain
+            chain = prompt | llm
+
+            # 6. Generate answer
+            response = chain.invoke({
+                "context": context_str,
+                "question": user_query
+            })
+
+            answer = response.content
+
+            # Handle string or block-based response content
+            if not isinstance(answer, str):
+                answer = "\n".join(
+                    block.get("text", "")
+                    if isinstance(block, dict)
+                    else str(block)
+                    for block in answer
+                )
+
+            # 7. Display answer
+            st.markdown(answer)
+
+            # 8. Save answer in chat history
+            st.session_state.messages.append({
+                "role": "assistant",
+                "content": answer
+            })
+
+            # 9. Display source chunks
+            with st.expander("📚 View Source Chunks"):
+
+                for i, doc in enumerate(results):
+
+                    page = doc.metadata.get("page", 0) + 1
+
+                    st.markdown(
+                        f"**Source {i+1} | Page {page}**"
+                    )
+
+                    st.caption(
+                        doc.metadata.get("source", "PDF document")
+                    )
+
+                    st.write(doc.page_content[:500])
+
+                    st.divider()
+
+        except Exception as e:
+
+            # Detailed error goes to Streamlit Cloud logs
+            print(
+                f"Gemini RAG Error: {type(e).__name__}: {e}"
+            )
+
+            st.error(
+                "Gemini could not generate the answer. "
+                "Please check the application logs."
+            )
+
+            st.info(
+                "Open Manage App → Logs to see the original "
+                "Google API error."
+            )
+
                     
                     # Show Source Snippets in clean expander
                     with st.expander("View Source Chunks"):
