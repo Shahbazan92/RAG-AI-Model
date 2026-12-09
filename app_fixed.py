@@ -1,7 +1,7 @@
 import os
 import hashlib
 import streamlit as st
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_pypdf import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
