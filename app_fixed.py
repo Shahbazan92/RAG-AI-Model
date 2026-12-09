@@ -12,7 +12,9 @@ st.set_page_config(page_title="RAG PDF Chatbot", page_icon="📚", layout="wide"
 st.title("📚 Interactive PDF RAG Chatbot")
 
 # API key
-gemini_api_key = st.sidebar.text_input("Enter your Gemini API Key:", type="password")
+# gemini_api_key = st.sidebar.text_input("Enter your Gemini API Key:", type="password")
+# Load Gemini API key from Streamlit Secrets
+gemini_api_key = st.secrets["GOOGLE_API_KEY"]
 
 st.sidebar.markdown(
     """
