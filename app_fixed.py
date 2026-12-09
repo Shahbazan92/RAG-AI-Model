@@ -101,7 +101,7 @@ if uploaded_file is not None:
                             user_query,
                             k=5
                         )
-                        st.write("Retrieved documents:", len(results))
+                       # st.write("Retrieved documents:", len(results))
 
                         if not results:
                             answer = "I could not find relevant information in the uploaded document."
@@ -135,7 +135,7 @@ if uploaded_file is not None:
                                 "context": context_str,
                                 "question": user_query
                             })
-                            st.write("Gemini response generated successfully!")
+                        # st.write("Gemini response generated successfully!")
                             
                             answer = response.content
                             if not isinstance(answer, str):
