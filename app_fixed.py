@@ -16,14 +16,6 @@ st.title("📚 Interactive PDF RAG Chatbot")
 # Load Gemini API key from Streamlit Secrets
 gemini_api_key = st.secrets["GOOGLE_API_KEY"]
 
-st.sidebar.markdown(
-    """
-    ### How to run locally:
-    1. Install dependencies: `pip install -r requirements.txt`
-    2. Run: `streamlit run app.py`
-    """
-)
-
 uploaded_file = st.file_uploader(
     "Upload your PDF document to start indexing:",
     type=["pdf"]
