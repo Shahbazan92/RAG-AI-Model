@@ -1,0 +1,10 @@
+streamlit>=1.30.0
+langchain>=1.5.2
+langchain-community>=0.2.0
+langchain-text-splitters>=0.2.0
+langchain-chroma>=0.1.0
+langchain-huggingface>=0.0.3
+sentence-transformers>=2.2.2
+pypdf>=3.0.0
+langchain-google-genai>=4.6.0
+google-genai>=3.8.0
