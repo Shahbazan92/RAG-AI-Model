@@ -116,6 +116,7 @@ if uploaded_file is not None:
                             api_key=gemini_api_key,
                             max_retries=2
                             )
+                            
                             prompt = ChatPromptTemplate.from_messages([
                                 (
                                     "system",
