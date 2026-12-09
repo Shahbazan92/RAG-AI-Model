@@ -109,12 +109,10 @@ if uploaded_file is not None:
                             )
 
                             llm = ChatGoogleGenerativeAI(
-                                model="gemini-3.8-flash",
-                                api_key=gemini_api_key,
-                                temperature=0,
-                                max_retries=2
+                            model="gemini-3.8-flash",
+                            api_key=gemini_api_key,
+                            max_retries=2
                             )
-
                             prompt = ChatPromptTemplate.from_messages([
                                 (
                                     "system",
