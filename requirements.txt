@@ -8,3 +8,4 @@ sentence-transformers>=2.2.2
 pypdf>=3.0.0
 langchain-google-genai>=4.6.0
 google-genai>=3.8.0
+langchain-pypdf
