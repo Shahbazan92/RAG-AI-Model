@@ -34,6 +34,7 @@ st.markdown(
         --line: rgba(148, 163, 184, .16);
         --muted: #94a3b8;
         --text: #edf2ff;
+        --textTxt: #94a3b8;
         --accent: #8b7cff;
         --accent-2: #42d6c5;
     }
@@ -55,7 +56,7 @@ st.markdown(
     [data-testid="stSidebar"] > div:first-child { padding-top: 1.2rem; }
     .block-container { padding-top: 2.1rem; padding-bottom: 5rem; max-width: 1220px; }
     h1, h2, h3, .brand-title { font-family: 'Space Grotesk', sans-serif !important; }
-    p, li, label, .stMarkdown { color: var(--text); }
+    p, li, label, .stMarkdown { color: var(--textTxt); }
     .brand {
         display: flex; align-items: center; gap: 11px; margin: 0 0 26px 4px;
     }
