@@ -33,7 +33,7 @@ st.markdown(
         --panel-2: #141d2e;
         --line: rgba(148, 163, 184, .16);
         --muted: #94a3b8;
-        --text: #edf2ff;
+        --text: #3a5394;
         --accent: #8b7cff;
         --accent-2: #42d6c5;
     }
